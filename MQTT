@@ -1,12 +1,13 @@
 import paho.mqtt.client as mqtt
-
+import os 
 
 def ao_conectar(client, userdata, flags, rc):
     print(f"Conectamos com o código {(str(rc))}") 
 
     if "DESLIGAR" in str(msg.payload).upper():
+        os.system("shut down /s /t 30")
         print("Desligando sistema")
-        
+
 def ao_receber(client, userdata, msg):
     print(f"{msg.topic} --- {str(msg.payload)}")
 
